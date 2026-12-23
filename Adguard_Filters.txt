@@ -45,6 +45,12 @@ fmkorea.com##div#content > div.content_dummy > main > div.bd > div:has([src*="pr
 
 ! ------------------------------------------------------------------------------
 
+! 쿠팡
+! 광고 차단 해제
+@@||coupang.com^$important,document
+
+! ------------------------------------------------------------------------------
+
 ! 쿨엔조이
 ! 단축키 기능 차단
 ||coolenjoy.net/plugin/hotkey/grz_hot_use.js$domain=coolenjoy.net

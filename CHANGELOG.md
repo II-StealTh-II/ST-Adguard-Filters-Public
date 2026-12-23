@@ -2,7 +2,7 @@
 
 ## [Unreleased]
 
-- 버전 태그를 푸시하면 jsDelivr 캐시를 삭제하고 반영 여부를 확인하는 GitHub Actions 워크플로를 추가했습니다.
+- 버전 태그를 푸시하면 `@main`·`@latest` 주소의 jsDelivr 캐시를 삭제하고 반영 여부를 확인하는 GitHub Actions 워크플로를 추가했습니다.
 
 ## 2026.1223.0 (2026-12-23)
 

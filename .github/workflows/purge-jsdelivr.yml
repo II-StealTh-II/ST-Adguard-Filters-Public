@@ -1,10 +1,11 @@
 name: jsDelivr 캐시 삭제
 
-# 버전 태그(YYYY.MMDD.N)를 푸시하면 @main 구독 주소의 jsDelivr 캐시를 삭제하고 반영 여부를 확인합니다.
+# 버전 태그를 푸시하면 @main·@latest 주소의 jsDelivr 캐시를 삭제하고 반영 여부를 확인합니다.
+# 특정 태그 주소(@2026.1223.0 등)는 내용이 바뀌지 않으므로 대상이 아닙니다.
 on:
   push:
     tags:
-      - '20[0-9][0-9].[0-9][0-9][0-9][0-9].[0-9]+'
+      - '20[0-9][0-9].[0-9]+.[0-9]+'
   workflow_dispatch:
 
 permissions: {}
@@ -17,17 +18,23 @@ jobs:
       - name: 캐시 삭제 및 반영 확인
         shell: bash
         run: |
-          main_sha=$(git ls-remote "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" refs/heads/main | cut -f1)
+          url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          main_sha=$(git ls-remote "$url" refs/heads/main | cut -f1)
+          newest_tag=$(git ls-remote --tags --refs --sort=-v:refname "$url" | sed -n '1s#.*refs/tags/##p')
           failed=0
           for file in Adguard_Filters.txt Adguard_DNS_Filters.txt; do
-            curl -fsS "https://purge.jsdelivr.net/gh/$GITHUB_REPOSITORY@main/$file"
-            echo
-            sleep 10
-            curl -fsS -o expected "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$main_sha/$file"
-            curl -fsS -o served "https://cdn.jsdelivr.net/gh/$GITHUB_REPOSITORY@main/$file"
-            if ! cmp -s expected served; then
-              echo "::error::$file: jsDelivr에 main의 최신 내용이 반영되지 않았습니다."
-              failed=1
-            fi
+            for target in "main:$main_sha" "latest:$newest_tag"; do
+              name=${target%%:*}
+              ref=${target#*:}
+              curl -fsS "https://purge.jsdelivr.net/gh/$GITHUB_REPOSITORY@$name/$file"
+              echo
+              sleep 10
+              curl -fsS -o expected "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$ref/$file"
+              curl -fsS -o served "https://cdn.jsdelivr.net/gh/$GITHUB_REPOSITORY@$name/$file"
+              if ! cmp -s expected served; then
+                echo "::error::@$name/$file: jsDelivr에 최신 내용이 반영되지 않았습니다."
+                failed=1
+              fi
+            done
           done
           exit "$failed"

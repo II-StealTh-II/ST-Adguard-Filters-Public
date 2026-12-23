@@ -103,6 +103,11 @@ quasarzone.com##.slick-slide[aria-hidden="true"]:style(pointer-events: none !imp
 quasarzone.com##div[class^="banner-mid"]:not(:has([href*="contentsfeed"], [src*="contentsfeed"]))
 quasarzone.com##div.banner-sticky-bottom-wrapper:not(:has([href*="contentsfeed"], [src*="contentsfeed"]))
 
+! 하단 고정 배너가 숨겨진 경우 여백 및 플로팅 버튼 위치 원복
+! (-2px: 사이트는 배너가 있으면 배너 높이 + 16px, 없으면 14px + safe-area 위치에 버튼을 둠)
+quasarzone.com#$#body.has-bottom-sticky-banner:not(:has(.banner-sticky-bottom-wrapper [href*="contentsfeed"], .banner-sticky-bottom-wrapper [src*="contentsfeed"])) { --qz-sticky-banner-h: calc(env(safe-area-inset-bottom, 0px) - 2px) !important; }
+quasarzone.com#$#body.has-bottom-sticky-banner:not(:has(.banner-sticky-bottom-wrapper [href*="contentsfeed"], .banner-sticky-bottom-wrapper [src*="contentsfeed"])) #wrap { padding-bottom: 0 !important; }
+
 ! 차단회원 게시글 숨기기
 quasarzone.com##div.cider-ranking-item:has(span.cider-ranking-van-txt)
 quasarzone.com##li.aio-row--blocked

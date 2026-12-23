@@ -25,4 +25,6 @@ https://cdn.jsdelivr.net/gh/II-StealTh-II/ST-Adguard-Filters-Public@main/Adguard
 
 필터 갱신 주기는 7일입니다.
 
-버전 태그(`YYYY.MMDD.N`)를 푸시하면 GitHub Actions가 `@main`·`@latest` 주소의 jsDelivr 캐시를 삭제합니다.
+버전은 `연도.월일.순번` 형식이며 월 앞에 0을 붙이지 않습니다(예: 1월 5일은 `2027.105.0`, 12월 23일은 `2026.1223.0`). `0105`처럼 쓰면 semver가 아니어서 `@latest` 주소가 그 태그를 무시합니다.
+
+버전 태그를 푸시하면 GitHub Actions가 `@main`·`@latest` 주소의 jsDelivr 캐시를 삭제합니다.
